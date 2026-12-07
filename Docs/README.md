@@ -1,6 +1,6 @@
 # Vocal Bin
 
-[Version: 0.1.44](https://github.com/StoicDreams/VocalBin)
+[Version: 0.1.45](https://github.com/StoicDreams/VocalBin)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 
