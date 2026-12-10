@@ -963,7 +963,7 @@ checksum = "2799ffb329a792ecfd902b71306c8a815a6ef1c0470fa9953a6aa4d4cecbe511"
 
 [[package]]
 name = "vocal-synth"
-version = "0.1.48"
+version = "0.1.49"
 
 [[package]]
 name = "wasi"
@@ -1059,15 +1059,15 @@ dependencies = [
 
 [[package]]
 name = "webapp"
-version = "0.1.48"
+version = "0.1.49"
 dependencies = [
  "webui",
 ]
 
 [[package]]
 name = "webui"
-version = "0.11.18"
-source = "git+https://github.com/StoicDreams/WebUI?branch=main#a84e442489c9bfe0eb0440a05becd1fe8202be07"
+version = "0.11.19"
+source = "git+https://github.com/StoicDreams/WebUI?branch=main#7b48a502c25aed8b4fdeeec1306bae2b27d2a738"
 dependencies = [
  "async-std",
  "chrono",
@@ -1091,7 +1091,7 @@ dependencies = [
 [[package]]
 name = "webui_procs"
 version = "0.11.13"
-source = "git+https://github.com/StoicDreams/WebUI?branch=main#a84e442489c9bfe0eb0440a05becd1fe8202be07"
+source = "git+https://github.com/StoicDreams/WebUI?branch=main#7b48a502c25aed8b4fdeeec1306bae2b27d2a738"
 
 [[package]]
 name = "windows-core"
