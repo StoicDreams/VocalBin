@@ -3,7 +3,9 @@
 # because the site tests and the deploy use the committed file.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-Push-Location $root
+# (Back with Set-Location -LiteralPath: Pop-Location reads [ ] in a folder's name as a wildcard, 2026-12-10)
+$startedIn = (Get-Location).ProviderPath
+Set-Location -LiteralPath $root
 try {
     cargo build -p vocal-synth --release --target wasm32-unknown-unknown
     if ($LASTEXITCODE -ne 0) { throw 'cargo build failed' }
@@ -15,5 +17,5 @@ try {
     Write-Host "Built webapp/root_files/vocal-synth.wasm ($size KB)" -ForegroundColor Green
 }
 finally {
-    Pop-Location
+    Set-Location -LiteralPath $startedIn
 }
