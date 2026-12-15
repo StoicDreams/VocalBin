@@ -76,7 +76,7 @@ test('speak plays, then stops by itself or when asked', async ({ page }) => {
     await expect(speak).toHaveText('Stop');
     await expect(speak).toHaveAttribute('aria-pressed', 'true');
     // The button says Stop while the speech renders, and a phoneme is only highlighted once the audio plays.
-    await expect(lab(page).locator('.timeline span.now')).toHaveCount(1, { timeout: 15000 });
+    await expect(lab(page).locator('.timeline span.now')).toHaveCount(1);
     await speak.click();
     await expect(speak).toHaveText('Speak');
     await expect(lab(page).locator('.timeline span.now')).toHaveCount(0);
