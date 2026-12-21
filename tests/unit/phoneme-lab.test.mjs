@@ -4,7 +4,6 @@ import { test, expect, openPage } from './support/site.mjs';
 const lab = page => page.locator('app-phoneme-lab');
 const text = page => lab(page).getByRole('textbox', { name: 'Phonemes (ARPAbet)' });
 const status = page => lab(page).getByRole('status');
-const slider = (page, name) => lab(page).getByRole('slider', { name });
 
 test.beforeEach(async ({ page }) => {
     await openPage(page, '/phoneme-lab');

@@ -75,7 +75,7 @@
             else done.resolve(ev.data);
         };
         worker.onerror = ev => {
-            jobs.forEach(done => done.reject(new Error(ev.message || 'Speaker worker failed')));
+            jobs.forEach(done => { done.reject(new Error(ev.message || 'Speaker worker failed')); });
             jobs.clear();
             worker = null;
             dictionarySent = null;
@@ -204,7 +204,7 @@
         job() {
             const t = this;
             const job = t.getJob?.();
-            if (!job || !job.text.trim()) {
+            if (!job?.text.trim()) {
                 t._status.textContent = t.emptyText || 'Type something to say first.';
                 return null;
             }
@@ -279,7 +279,7 @@
             let count = 0;
             for (const part of pass.done) {
                 if (!part) break;
-                part.items.forEach(item => items.push({ ...item, start: item.start + offset, end: item.end + offset }));
+                part.items.forEach(item => { items.push({ ...item, start: item.start + offset, end: item.end + offset }); });
                 if (part.transcript) transcripts.push(part.transcript);
                 offset += part.samples.length;
                 count++;

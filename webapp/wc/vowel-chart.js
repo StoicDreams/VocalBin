@@ -33,7 +33,7 @@
 
     function svg(name, attributes = {}, text) {
         const element = document.createElementNS(SVG, name);
-        Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+        Object.entries(attributes).forEach(([key, value]) => { element.setAttribute(key, value); });
         if (text !== undefined) element.textContent = text;
         return element;
     }
@@ -49,7 +49,7 @@
             t._tip = t.template.querySelector('.tip');
             t._rows = t.template.querySelector('tbody');
             t._buttons = [...t.template.querySelectorAll('[data-voice]')];
-            t._buttons.forEach(button => button.addEventListener('click', () => t.show(button.dataset.voice)));
+            t._buttons.forEach(button => { button.addEventListener('click', () => t.show(button.dataset.voice)); });
             t.drawAxes();
             t._points = VOWELS.map(([symbol, word]) => {
                 const group = svg('g', { class: 'point' });
@@ -82,7 +82,7 @@
             const t = this;
             const scale = REFERENCE / VOICES[voice];
             t._voice = voice;
-            t._buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.voice === voice)));
+            t._buttons.forEach(button => { button.setAttribute('aria-pressed', String(button.dataset.voice === voice)); });
             const rows = VOWELS.map(([symbol, word, f1, f2], i) => {
                 const [a, b] = [Math.round(f1 * scale), Math.round(f2 * scale)];
                 // A CSS transform, which can move smoothly, where an SVG transform attribute would jump.

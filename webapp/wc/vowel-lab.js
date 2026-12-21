@@ -160,7 +160,7 @@
         },
         setVowel(index) {
             const t = this;
-            t._vowels.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.vowel) === index)));
+            t._vowels.forEach(button => { button.setAttribute('aria-pressed', String(Number(button.dataset.vowel) === index)); });
             t.send('vowel', index);
         },
         applyPreset(name) {
@@ -195,7 +195,7 @@
                 node.connect(t._analyser);
                 t._analyser.connect(t._ctx.destination);
                 t._node = node;
-                Object.keys(t._values).forEach(key => t.send(key, t._values[key]));
+                Object.keys(t._values).forEach(key => { t.send(key, t._values[key]); });
             })();
             t._ready.catch(error => {
                 console.error('Vowel lab audio failed to start', error);
